@@ -1,0 +1,143 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* Tokens DESIGN SYSTEM SOROC-P */
+    --color-primary: #005235;
+    --color-primary-dark: #003824;
+    --color-brand: #007040;
+    --color-accent: #48B068;
+    --color-primary-soft: #E7F5EC;
+    --color-background: #FFFFFF;
+    --color-surface: #F1F5F3;
+    --color-foreground: #0A0A0A;
+    --color-muted-foreground: #4B5563;
+    --color-border: #E5E7EB;
+    --color-destructive: #C62828;
+    --color-warning: #F59E0B;
+    --color-info: #0369A1;
+
+    /* Tokens compatibles thème shadcn/ui */
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-foreground);
+    --popover: var(--color-background);
+    --popover-foreground: var(--color-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-background);
+    --secondary: var(--color-primary-soft);
+    --secondary-foreground: var(--color-primary);
+    --muted: var(--color-surface);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-primary-soft);
+    --accent-foreground: var(--color-brand);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-background);
+    --border: var(--color-border);
+    --input: var(--color-border);
+    --ring: var(--color-brand);
+    --radius: 1rem;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-padding-top: 6rem;
+}
+
+.font-display {
+    font-family: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+/* Ne dessiner les lignes de longues listes que lorsqu'elles approchent du viewport */
+.cv-row {
+    content-visibility: auto;
+    contain-intrinsic-size: 76px;
+}
+
+/* Ombres douces teintées de vert */
+.shadow-soft {
+    box-shadow: 0 1px 2px rgb(0 56 36 / .05), 0 10px 30px -14px rgb(0 56 36 / .22);
+}
+
+.shadow-premium {
+    box-shadow: 0 1px 2px rgb(0 56 36 / .04), 0 28px 60px -28px rgb(0 56 36 / .35);
+}
+
+/* Fond du hero : halo vert pâle en haut à droite, blanc ailleurs */
+.bg-hero {
+    background:
+        radial-gradient(60rem 32rem at 88% 0%, rgb(231 245 236 / .95), transparent 62%),
+        radial-gradient(40rem 24rem at 0% 100%, rgb(231 245 236 / .55), transparent 70%),
+        #ffffff;
+}
+
+/* Fondu de la photo vers le fond : uniquement sur ordinateur (sur téléphone, c'est le voile dégradé qui s'en charge) */
+@media (min-width: 1024px) {
+    .hero-fade {
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+    }
+}
+
+/* Cache la flèche native de <details>/<summary> (menu mobile) */
+summary {
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Apparition douce (désactivée si l'utilisateur préfère moins d'animations) */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.reveal {
+    animation: rise .8s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.delay-1 {
+    animation-delay: .08s;
+}
+
+.delay-2 {
+    animation-delay: .16s;
+}
+
+.delay-3 {
+    animation-delay: .24s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+    }
+}

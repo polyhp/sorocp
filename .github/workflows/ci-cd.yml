@@ -1,0 +1,140 @@
+name: SOROC-P CI/CD
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests-and-audit:
+    name: Quality, Pest, EXPLAIN Audit & Vite Build
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: sorocp_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.3 & system binaries (Ghostscript, GD, ZIP)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, ctype, json, bcmath, gd, pdo_mysql, zip, redis, fileinfo
+          coverage: none
+
+      - name: Install Ghostscript
+        run: sudo apt-get update && sudo apt-get install -y ghostscript
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Install NPM dependencies & Build Vite assets
+        run: npm ci && npm run build
+
+      - name: Prepare test environment
+        env:
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3306
+          DB_DATABASE: sorocp_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+          REDIS_HOST: 127.0.0.1
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan migrate --force
+          php artisan db:seed --class=DemoBeninSeeder --force
+
+      - name: Laravel Pint code style check
+        run: ./vendor/bin/pint --test
+
+      - name: Production caches & EXPLAIN query audit
+        env:
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: sorocp_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: |
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+          php artisan event:cache
+          php artisan soroc:audit-queries --strict
+          php artisan optimize:clear
+
+      - name: Run full Pest test suite
+        env:
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: sorocp_test
+          DB_USERNAME: root
+          DB_PASSWORD: root
+        run: ./vendor/bin/pest --colors=never
+
+      - name: Run Playwright E2E tests (staging/CI)
+        if: github.event_name == 'push'
+        env:
+          APP_URL: http://127.0.0.1:8000
+          E2E_BASE_URL: http://127.0.0.1:8000
+        run: |
+          npx playwright install chromium --with-deps
+          php artisan serve --host=127.0.0.1 --port=8000 &
+          sleep 3
+          npm run test:e2e
+
+  deploy-production:
+    name: Deploy to Production VPS / Forge
+    needs: tests-and-audit
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Zero-downtime deployment over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: ${{ secrets.PROD_USER }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          script: |
+            cd /var/www/soroc-p
+            php artisan down --retry=30 || true
+            git pull origin main
+            composer install --no-dev --optimize-autoloader --no-interaction
+            npm ci && npm run build
+            php artisan migrate --force
+            php artisan storage:link || true
+            php artisan optimize:clear
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            php artisan event:cache
+            php artisan horizon:terminate
+            sudo supervisorctl restart soroc-horizon
+            php artisan up

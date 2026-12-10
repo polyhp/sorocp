@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bgGlow" x1="80" y1="40" x2="560" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D3ECE0" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#EDF7F2" stop-opacity="0.15" />
+    </linearGradient>
+    <linearGradient id="bodyGreen" x1="200" y1="120" x2="450" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#168358" />
+      <stop offset="100%" stop-color="#0A6B43" />
+    </linearGradient>
+    <linearGradient id="darkFrame" x1="160" y1="160" x2="480" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1F2937" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft backdrop circle -->
+  <circle cx="320" cy="205" r="175" fill="url(#bgGlow)" />
+  <ellipse cx="320" cy="348" rx="220" ry="18" fill="#111827" fill-opacity="0.08" />
+
+  <!-- Rear Wheel -->
+  <g>
+    <circle cx="170" cy="282" r="64" fill="#111827" />
+    <circle cx="170" cy="282" r="46" fill="#374151" />
+    <circle cx="170" cy="282" r="36" fill="#E5E7EB" />
+    <circle cx="170" cy="282" r="14" fill="#0A6B43" />
+    <circle cx="170" cy="282" r="6" fill="#111827" />
+    <path d="M170 246V318M134 282H206M145 257L195 307M195 257L145 307" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Front Wheel -->
+  <g>
+    <circle cx="472" cy="282" r="64" fill="#111827" />
+    <circle cx="472" cy="282" r="46" fill="#374151" />
+    <circle cx="472" cy="282" r="36" fill="#E5E7EB" />
+    <circle cx="472" cy="282" r="14" fill="#0A6B43" />
+    <circle cx="472" cy="282" r="6" fill="#111827" />
+    <path d="M472 246V318M436 282H508M447 257L497 307M497 257L447 307" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Rear Mudguard & Swingarm -->
+  <path d="M108 242C122 212 152 198 186 206" stroke="#111827" stroke-width="10" stroke-linecap="round" />
+  <path d="M170 282L272 252L284 268L175 290Z" fill="url(#darkFrame)" />
+
+  <!-- Electric Battery Pack & Motor Housing -->
+  <rect x="248" y="198" width="122" height="84" rx="18" fill="url(#darkFrame)" />
+  <rect x="262" y="212" width="94" height="54" rx="10" fill="#1F2937" stroke="#0A6B43" stroke-width="3" />
+  <!-- Electric Bolt Icon on Battery -->
+  <path d="M314 221L297 241H309L305 257L323 236H311L314 221Z" fill="#3D9F76" />
+
+  <!-- Front Fork & Fender -->
+  <path d="M390 122L472 282" stroke="#111827" stroke-width="14" stroke-linecap="round" />
+  <path d="M398 138L468 275" stroke="#4B5563" stroke-width="5" stroke-linecap="round" />
+  <path d="M418 224C442 206 476 204 504 220" stroke="#0A6B43" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Main Chassis / Fairing (SOROC Green) -->
+  <path d="M158 182C195 162 252 156 322 156L382 142C404 138 424 152 432 174L412 198C374 198 344 214 330 236L252 232C220 218 188 202 158 182Z" fill="url(#bodyGreen)" />
+
+  <!-- Seat -->
+  <path d="M188 162C220 150 264 150 302 158C310 160 314 168 308 174C276 178 228 178 186 172C180 171 180 164 188 162Z" fill="#111827" />
+
+  <!-- Handlebar & Windshield -->
+  <path d="M388 122L364 108L344 112" stroke="#111827" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="342" cy="112" r="7" fill="#0A6B43" />
+  <path d="M396 120C408 102 426 92 442 96C434 112 422 126 406 134Z" fill="#A9DAC3" fill-opacity="0.7" />
+
+  <!-- Headlight -->
+  <ellipse cx="436" cy="162" rx="14" ry="11" fill="#111827" />
+  <ellipse cx="440" cy="162" rx="7" ry="6" fill="#ECFDF5" />
+
+  <!-- Tail Light -->
+  <rect x="148" y="170" width="14" height="8" rx="4" fill="#EF4444" />
+
+  <!-- Footrest -->
+  <rect x="282" y="274" width="38" height="8" rx="4" fill="#4B5563" />
+</svg>

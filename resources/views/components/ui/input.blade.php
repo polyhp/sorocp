@@ -1,0 +1,62 @@
+@props([
+    'label' => null,
+    'name' => null,
+    'id' => null,
+    'type' => 'text',
+    'error' => null,
+    'required' => false,
+])
+
+@php
+    $inputId = $id ?? $name;
+    $errorMessage = $error ?? ($name && isset($errors) ? $errors->first($name) : null);
+    $isPassword = $type === 'password';
+@endphp
+
+<div class="space-y-1.5" @if ($isPassword) x-data="{ showPassword: false }" @endif>
+    @if ($label)
+        <label @if ($inputId) for="{{ $inputId }}" @endif class="block text-sm font-medium text-foreground">
+            {{ $label }}
+            @if ($required)
+                <span class="text-destructive">*</span>
+            @endif
+        </label>
+    @endif
+
+    <div class="relative">
+        <input
+            @if ($inputId) id="{{ $inputId }}" @endif
+            @if ($name) name="{{ $name }}" @endif
+            @if ($isPassword)
+                x-bind:type="showPassword ? 'text' : 'password'"
+                type="password"
+            @else
+                type="{{ $type }}"
+            @endif
+            @if ($required) required @endif
+            {{ $attributes->merge(['class' => 'w-full rounded-xl border-border bg-background text-sm text-foreground placeholder:text-muted-foreground transition focus:border-brand focus:ring-brand' . ($isPassword ? ' pr-11' : '')]) }}
+        >
+
+        @if ($isPassword)
+            <button
+                type="button"
+                @click="showPassword = !showPassword"
+                x-bind:aria-label="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-muted-foreground hover:text-primary focus:outline-none focus:text-primary transition"
+                tabindex="-1"
+            >
+                <svg x-show="!showPassword" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+                <svg x-show="showPassword" x-cloak class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.9" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+            </button>
+        @endif
+    </div>
+
+    @if ($errorMessage)
+        <p class="text-xs font-medium text-destructive">{{ $errorMessage }}</p>
+    @endif
+</div>

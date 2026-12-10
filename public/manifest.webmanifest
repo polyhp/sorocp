@@ -1,0 +1,16 @@
+{
+    "name": "SOROC-P — Contrats Motos Électriques",
+    "short_name": "SOROC-P",
+    "start_url": "/dashboard",
+    "display": "standalone",
+    "background_color": "#FFFFFF",
+    "theme_color": "#005235",
+    "lang": "fr",
+    "icons": [
+        {
+            "src": "/images/logo.jpeg",
+            "sizes": "512x512",
+            "type": "image/jpeg"
+        }
+    ]
+}
